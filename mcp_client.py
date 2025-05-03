@@ -42,8 +42,8 @@ class MCPClient:
             raise RuntimeError("Not connected to MCP server")
 
         tools = await self.session.list_tools()
-        _, tools_list = tools
-        _, tools_list = tools_list
+        _, _, tools_list = tools
+
         return tools_list
 
     def call_tool(self, tool_name: str) -> Any:

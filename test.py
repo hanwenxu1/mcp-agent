@@ -5,10 +5,11 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 from typing import Any, List
 import asyncio
-import logging # 新增：导入 logging 模块
-import os # 新增：导入 os 模块，虽然 main 函数里已经有了，但明确写在这里更好
+import logging 
+import os 
 import datetime
 from mcp_client import MCPClient
+from prompts.image_agent_prompt import SYSTEM_PROMPT
 
 # 新增：配置 logging
 timestamp = datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
