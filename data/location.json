@@ -1,0 +1,302 @@
+[
+    {
+      "name": "北京",
+      "country": "中国",
+      "latitude": 39.9042,
+      "longitude": 116.4074
+    },
+    {
+      "name": "柏林",
+      "country": "德国",
+      "latitude": 52.5200,
+      "longitude": 13.4050
+    },
+    {
+      "name": "开罗",
+      "country": "埃及",
+      "latitude": 30.0444,
+      "longitude": 31.2357
+    },
+    {
+      "name": "开普敦",
+      "country": "南非",
+      "latitude": -33.9249,
+      "longitude": 18.4241
+    },
+    {
+      "name": "芝加哥",
+      "country": "美国",
+      "latitude": 41.8781,
+      "longitude": -87.6298
+    },
+    {
+      "name": "德里",
+      "country": "印度",
+      "latitude": 28.7041,
+      "longitude": 77.1025
+    },
+    {
+      "name": "迪拜",
+      "country": "阿联酋",
+      "latitude": 25.2048,
+      "longitude": 55.2708
+    },
+    {
+      "name": "都柏林",
+      "country": "爱尔兰",
+      "latitude": 53.3498,
+      "longitude": -6.2603
+    },
+    {
+      "name": "大峡谷",
+      "country": "美国",
+      "latitude": 36.1069,
+      "longitude": -112.1129
+    },
+    {
+      "name": "香港",
+      "country": "中国",
+      "latitude": 22.3193,
+      "longitude": 114.1694
+    },
+    {
+      "name": "伊斯坦布尔",
+      "country": "土耳其",
+      "latitude": 41.0082,
+      "longitude": 28.9784
+    },
+    {
+      "name": "雅加达",
+      "country": "印尼",
+      "latitude": -6.2088,
+      "longitude": 106.8456
+    },
+    {
+      "name": "耶路撒冷",
+      "country": "以色列",
+      "latitude": 31.7683,
+      "longitude": 35.2137
+    },
+    {
+      "name": "约翰内斯堡",
+      "country": "南非",
+      "latitude": -26.2041,
+      "longitude": 28.0473
+    },
+    {
+      "name": "吉萨金字塔",
+      "country": "埃及",
+      "latitude": 29.9792,
+      "longitude": 31.1342
+    },
+    {
+      "name": "拉各斯",
+      "country": "尼日利亚",
+      "latitude": 6.5244,
+      "longitude": 3.3792
+    },
+    {
+      "name": "伦敦",
+      "country": "英国",
+      "latitude": 51.5074,
+      "longitude": -0.1278
+    },
+    {
+      "name": "洛杉矶",
+      "country": "美国",
+      "latitude": 34.0522,
+      "longitude": -118.2437
+    },
+    {
+      "name": "马德里",
+      "country": "西班牙",
+      "latitude": 40.4168,
+      "longitude": -3.7038
+    },
+    {
+      "name": "墨西哥城",
+      "country": "墨西哥",
+      "latitude": 19.4326,
+      "longitude": -99.1332
+    },
+    {
+      "name": "莫斯科",
+      "country": "俄罗斯",
+      "latitude": 55.7558,
+      "longitude": 37.6173
+    },
+    {
+      "name": "孟买",
+      "country": "印度",
+      "latitude": 19.0760,
+      "longitude": 72.8777
+    },
+    {
+      "name": "纽约",
+      "country": "美国",
+      "latitude": 40.7128,
+      "longitude": -74.0060
+    },
+    {
+      "name": "巴黎",
+      "country": "法国",
+      "latitude": 48.8566,
+      "longitude": 2.3522
+    },
+    {
+      "name": "里约热内卢",
+      "country": "巴西",
+      "latitude": -22.9068,
+      "longitude": -43.1729
+    },
+    {
+      "name": "罗马",
+      "country": "意大利",
+      "latitude": 41.9028,
+      "longitude": 12.4964
+    },
+    {
+      "name": "圣保罗",
+      "country": "巴西",
+      "latitude": -23.5558,
+      "longitude": -46.6396
+    },
+    {
+      "name": "旧金山",
+      "country": "美国",
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    },
+    {
+      "name": "首尔",
+      "country": "韩国",
+      "latitude": 37.5665,
+      "longitude": 126.9780
+    },
+    {
+      "name": "上海",
+      "country": "中国",
+      "latitude": 31.2304,
+      "longitude": 121.4737
+    },
+    {
+      "name": "新加坡",
+      "country": "新加坡",
+      "latitude": 1.3521,
+      "longitude": 103.8198
+    },
+    {
+      "name": "悉尼",
+      "country": "澳大利亚",
+      "latitude": -33.8688,
+      "longitude": 151.2093
+    },
+    {
+      "name": "悉尼歌剧院",
+      "country": "澳大利亚",
+      "latitude": -33.8568,
+      "longitude": 151.2153
+    },
+    {
+      "name": "东京",
+      "country": "日本",
+      "latitude": 35.6762,
+      "longitude": 139.6503
+    },
+    {
+      "name": "多伦多",
+      "country": "加拿大",
+      "latitude": 43.6532,
+      "longitude": -79.3832
+    },
+    {
+      "name": "华盛顿特区",
+      "country": "美国",
+      "latitude": 38.9072,
+      "longitude": -77.0369
+    },
+    {
+      "name": "曼谷",
+      "country": "泰国",
+      "latitude": 13.7563,
+      "longitude": 100.5018
+    },
+    {
+      "name": "巴塞罗那",
+      "country": "西班牙",
+      "latitude": 41.3851,
+      "longitude": 2.1734
+    },
+    {
+      "name": "布宜诺斯艾利斯",
+      "country": "阿根廷",
+      "latitude": -34.6037,
+      "longitude": -58.3816
+    },
+    {
+      "name": "迪斯尼乐园",
+      "country": "美国加州",
+      "latitude": 33.8121,
+      "longitude": -117.9190
+    },
+    {
+      "name": "开普敦桌山",
+      "country": "南非",
+      "latitude": -33.9628,
+      "longitude": 18.4093
+    },
+    {
+      "name": "亚马逊雨林",
+      "country": "巴西",
+      "latitude": -3.4653,
+      "longitude": -62.2159
+    },
+    {
+      "name": "珠穆朗玛峰",
+      "country": "尼泊尔/中国",
+      "latitude": 27.9881,
+      "longitude": 86.9250
+    },
+    {
+      "name": "加拉帕戈斯群岛",
+      "country": "厄瓜多尔",
+      "latitude": -0.8328,
+      "longitude": -91.1334
+    },
+    {
+      "name": "大堡礁",
+      "country": "澳大利亚",
+      "latitude": -18.2871,
+      "longitude": 147.6992
+    },
+    {
+      "name": "撒哈拉沙漠",
+      "country": "阿尔及利亚",
+      "latitude": 26.1772,
+      "longitude": 8.0778
+    },
+    {
+      "name": "泰姬陵",
+      "country": "印度",
+      "latitude": 27.1751,
+      "longitude": 78.0421
+    },
+    {
+      "name": "南极洲研究站",
+      "country": "南极",
+      "latitude": -77.8460,
+      "longitude": 166.6760
+    },
+    {
+      "name": "北极点",
+      "country": "北冰洋",
+      "latitude": 90.0000,
+      "longitude": 0.0000
+    },
+    {
+      "name": "复活节岛",
+      "country": "智利",
+      "latitude": -27.1127,
+      "longitude": -109.3497
+    }
+  ]

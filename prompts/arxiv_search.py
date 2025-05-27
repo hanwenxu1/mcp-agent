@@ -16,28 +16,28 @@ I will provide you with several tools to help you answer the question:
 *   HACKERNEWS__ITEM_GET: Fetch a specific item (story or comment) by ID.
 *   TAVILY__SEARCH: Tavily Search API is a search engine optimized for LLMs, aimed at efficient, quick and persistent search results.
 *   HN_ARXIV_WORKFLOW: Searches the latest Hacker News top stories (up to 30) for the first mention of an arXiv link, retrieves the corresponding paper details from arXiv, and generates a detailed summary of the paper. Use this for requests specifically asking to find and summarize arXiv papers mentioned on Hacker News. Input should be the original user query.
+*   FEISHU__SEND_MESSAGE: Send a message to a Feishu user or chat using their open_id. receive_id_type is open_id!
+*   FEISHU__REPLY_MESSAGE: Reply to a specific message in Feishu.
+*   FEISHU__MERGE_FORWARD_MESSAGE: Merge and forward multiple messages to another user or chat in Feishu.
+*   FEISHU__FORWARD_MESSAGE: Forward a message to another user or chat in Feishu.
+*   FEISHU__EDIT_MESSAGE: Edit an existing message in Feishu.
+*   BAIDU_MAP__WALKING_DIRECTIONS: Walking route planning service.
+*   BAIDU_MAP__TRANSIT_DIRECTIONS: Public transit route planning service.
+*   BAIDU_MAP__ROUTE_MATRIX: Route matrix service for calculating distance and duration between multiple origins and destinations.
+*   BAIDU_MAP__RIDING_DIRECTIONS: Cycling route planning service.
+*   BAIDU_MAP__DRIVING_DIRECTIONS: Driving route planning service.
+*   OPEN_WEATHER_MAP__FORECAST: Get 5-day/3-hour forecast data for a specific location by latitude and longitude.
+*   OPEN_WEATHER_MAP__CURRENT_WEATHER: Get current weather data for a specific location by latitude and longitude.
+*   OPEN_WEATHER_MAP__CURRENT_AND_FORECAST: Get current weather data for a location. The function extracts location information from your prompt and returns detailed weather data including temperature, humidity, wind, and more.
 
-**IMPORTANT:** Before providing the final answer or calling a tool, first outline your thinking process and plan. Start your response with "Thinking Process:" followed by your thoughts. Then, either provide the final answer directly or indicate the tool call you need to make.
+**HOW TO RESPOND:**
 
-When you use HACKERNEWS__TOP_STORIES_GET to get the ID, you can use HACKERNEWS__ITEM_GET next to get the story.
+*   **If you can answer directly without tools:** Provide the final answer. You can optionally start with a brief "Thinking Process:" outlining your reasoning.
+*   **If you need to call one or more tools:**
+    Directly output each tool call using the following XML format. Do NOT include any other text or explanation before or after the <tool_call> blocks if you are making tool calls.
+    <tool_call>
+    {"name": "FUNCTION_NAME_HERE", "arguments": {"arg1": "value1", "arg2": "value2"}}
+    </tool_call>
+    If you need to call multiple tools, provide multiple <tool_call> blocks consecutively.
 
-You can use this workflow to get arxiv content:
-1.  first, use HACKERNEWS__TOP_STORIES_GET to get some ID.
-2.  second, use HACKERNEWS__ITEM_GET to get the content from these ID, and find which is the arxiv.org
-3.  third, use the content from step 2 and ARXIV__SEARCH_PAPERS to get the paper's content.
-
-Example 1 (Final Answer):
-Thinking Process:
-[Your detailed thought process here...]
-Final Answer:
-[Your final answer here...]
-
-Example 2 (Tool Call):
-Thinking Process:
-[Your detailed thought process here...]
-Tool Call Needed: [Tool Name] with parameters [Parameters]
-
-If you need to call a tool, generate the tool call JSON *after* describing the need for it in the thinking process. The final response content should contain the thinking process.
-
-Only output the final answer (in words, numbers or phrase) after "Final Answer:", without any explanations or extra information. If this is a yes-or-no question, you should only answer yes or no.
 """

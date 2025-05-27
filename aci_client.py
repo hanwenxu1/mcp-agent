@@ -29,11 +29,8 @@ import json
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 from openai import AsyncOpenAI
-from prompts.arxiv_search import SYSTEM_PROMPT
-from tools.HN_ARXIV_SEARCH.HN_ARXIV_SEARCH import execute_hn_arxiv_workflow
-from tools.HN_ARXIV_SEARCH.function_schema import hn_arxiv_workflow_schema
-from tools.HTML_GENERATOR.HTML_GENERATOR import generate_html_page
-from tools.HTML_GENERATOR.function_schema import html_generator_schema
+from prompts.system_prompt import SYSTEM_PROMPT
+from prompts.test_prompt import TEST_PROMPT
 
 # from anthropic import Anthropic
 
@@ -78,53 +75,45 @@ load_dotenv()
 ACI_OVERRIDE_LINKED_ACCOUNT_OWNER_ID = "1"
 LOCAL_MODEL_BASE_URL = os.getenv("LOCAL_MODEL_BASE_URL", "http://127.0.0.1:8001/v1")
 LOCAL_MODEL_API_KEY = os.getenv("LOCAL_MODEL_API_KEY", "no-key-required") # 本地模型通常不需要 key
-LOCAL_MODEL_NAME = os.getenv("LOCAL_MODEL_NAME", "/home/hanwen/model/qwen2.5-7B-Instruct") # 替换为你实际使用的本地模型名称
+LOCAL_MODEL_NAME = os.getenv("LOCAL_MODEL_NAME", "/home/hanwen/model/qwen2.5-32B-Instruct-AWQ") # 替换为你实际使用的本地模型名称
 ACI_API_KEY = "26c397e0b7873a0c861a34067ba0c7d57df3c9e40a9d9118500ae0352739fa54"
-# --- 修改：Tavily Schema 转换函数 ---
-def transform_tavily_schema(original_schema: dict) -> dict:
-    """
-    将 Tavily 工具的原始 schema 转换为 OpenAI 兼容的格式。
-    根据提供的 Tavily schema 结构进行转换。
-    """
-    transformed_parameters = {
-        "type": "object",
-        "properties": {},
-        "required": []
-    }
-    try:
-        # 检查原始 schema 是否符合预期结构
-        if (isinstance(original_schema, dict) and
-                'properties' in original_schema and
-                isinstance(original_schema['properties'], dict) and
-                'body' in original_schema['properties'] and
-                isinstance(original_schema['properties']['body'], dict)):
 
-            body_schema = original_schema['properties']['body']
+def setup_logging():
+    """Set up logging for the application."""
+    log_dir = "log"
+    if not os.path.exists(log_dir):
+        os.makedirs(log_dir)
+    
+    current_time = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+    log_file_path = os.path.join(log_dir, f"aci_client_{current_time}.log")
 
-            # 提取参数定义
-            if 'properties' in body_schema and isinstance(body_schema['properties'], dict):
-                transformed_parameters["properties"] = body_schema['properties']
-            else:
-                logging.warning("Tavily schema 'properties.body.properties' not found or not a dict. Using empty properties.")
+    # Create a custom formatter that only outputs the message for the file log
+    plain_formatter = logging.Formatter('%(message)s')
 
-            # 提取必需参数列表
-            if 'required' in body_schema and isinstance(body_schema['required'], list):
-                transformed_parameters["required"] = body_schema['required']
-            else:
-                logging.warning("Tavily schema 'properties.body.required' not found or not a list. Using empty required list.")
+    # Configure file handler for the strict conversational log
+    file_handler = logging.FileHandler(log_file_path, encoding='utf-8')
+    file_handler.setLevel(logging.INFO) # Capture INFO and above in the file
+    file_handler.setFormatter(plain_formatter) # Apply the plain formatter
 
-        else:
-            logging.warning(f"Tavily schema structure is not as expected: {original_schema}. Using default empty parameters.")
+    # Configure console handler for verbose debugging output
+    console_handler = logging.StreamHandler()
+    console_handler.setLevel(logging.DEBUG) # Show DEBUG and above on console
+    # More detailed formatter for console
+    console_formatter = logging.Formatter('%(asctime)s - %(levelname)s - %(filename)s:%(lineno)d - %(message)s')
+    console_handler.setFormatter(console_formatter)
 
-    except Exception as e:
-        logging.error(f"Error transforming Tavily schema: {e}. Original schema: {original_schema}", exc_info=True)
-        # 保留默认的空 object schema 作为后备
-        transformed_parameters = {"type": "object", "properties": {}, "required": []}
-
-    logging.info(f"Transformed Tavily schema parameters: {json.dumps(transformed_parameters)}") # 使用 json.dumps 保证可读性
-    return transformed_parameters
-# --- 修改结束 ---
-
+    # Get the root logger
+    logger = logging.getLogger()
+    logger.setLevel(logging.DEBUG) # Set root logger level to lowest of handlers (DEBUG)
+    
+    # Clear existing handlers (if any, e.g., from basicConfig, to avoid duplicate logs)
+    if logger.hasHandlers():
+        logger.handlers.clear()
+        
+    logger.addHandler(file_handler)
+    logger.addHandler(console_handler)
+    # Removed: logging.info("Logging setup complete...") as it would go into the plain file log.
+    # Console will show if needed, or we can print to stdout directly for one-time setup messages.
 
 class MCPClient:
     def __init__(self):
@@ -136,12 +125,10 @@ class MCPClient:
             api_key=LOCAL_MODEL_API_KEY,
             timeout=60.0, # <-- 增加超时设置，例如 60 秒
         )
-        logging.info("MCPClient initialized.") # <-- 添加日志
 
     async def connect_to_server(self):
         """Connect to an MCP server
         """
-        logging.info("Connecting to MCP server...") # <-- 替换 print
         server_params = StdioServerParameters(
             command="uvx",
             args=["aci-mcp", "unified-server", "--linked-account-owner-id", ACI_OVERRIDE_LINKED_ACCOUNT_OWNER_ID],
@@ -156,30 +143,18 @@ class MCPClient:
 
         # List available tools
         response = await self.session.list_tools()
-        tools = response.tools
-        logging.info(f"Connected to server with tools: {[tool.name for tool in tools]}") 
 
 
     async def chat_loop(self):
         """Run an interactive chat loop"""
-        logging.info("MCP Client Chat Loop Started!") 
-        logging.info("Type your queries or 'quit' to exit.") 
 
         messages = [{"role": "system", "content": SYSTEM_PROMPT}]
 
         response = await self.session.list_tools()
         # --- 构建 available_tools 列表时应用转换 (保持不变) ---
         available_tools = []
-        TAVILY_TOOL_NAME = "TAVILY__SEARCH" # <-- 确保这是你的 Tavily 工具的实际名称
 
         for tool in response.tools:
-            parameters_schema = tool.inputSchema # 原始 schema
-
-            # 如果是 Tavily 工具，则转换其 schema
-            if tool.name == TAVILY_TOOL_NAME:
-                logging.info(f"Found Tavily tool '{tool.name}'. Original schema: {json.dumps(parameters_schema)}") # 使用 json.dumps
-                parameters_schema = transform_tavily_schema(parameters_schema)
-                # 日志已在 transform_tavily_schema 内部记录转换后的 schema
 
             # 构建 OpenAI 格式的工具定义
             available_tools.append({
@@ -187,19 +162,10 @@ class MCPClient:
                 "function": {
                     "name": tool.name,
                     "description": tool.description,
-                    "parameters": parameters_schema # <-- 使用原始或转换后的 schema
+                    "parameters": tool.inputSchema # <-- 使用原始或转换后的 schema
                 }
             })
         
-        # --- Add the HN_ARXIV_WORKFLOW schema ---
-        available_tools.append(hn_arxiv_workflow_schema)
-        logging.info(f"Added HN_ARXIV_WORKFLOW to available tools.")
-        
-        # --- Add the HTML_GENERATOR schema ---
-        # available_tools.append(html_generator_schema) # <-- Add this line
-        # logging.info(f"Added HTML_GENERATOR to available tools.")
-        # --- End Add ---
-
         while True:
             try:
 
@@ -213,9 +179,8 @@ class MCPClient:
                         "role": "user",
                         "content": query
                     })
-                # --- LLM Call (仅在非工作流路径下执行) ---
+                    logging.info(f"<query>\n{query}\n<query>")
                 
-                logging.info(f"--- Attempting to call LLM (Messages length: {len(messages)}) ---") 
                 try:
                     response = await self.local_llm_client.chat.completions.create(
                             model=LOCAL_MODEL_NAME,
@@ -224,7 +189,6 @@ class MCPClient:
                             tool_choice="auto"
                         )
                     
-                    logging.info("--- LLM call successful ---") 
                 except Exception as llm_error:
                     
                     logging.error(f"--- Error during LLM call: {llm_error} ---", exc_info=True) 
@@ -242,115 +206,57 @@ class MCPClient:
                 message_to_append = {"role": "assistant"}
                 if assistant_message.content:
                     message_to_append["content"] = assistant_message.content
-                    logging.info(f"Assistant (Content): {assistant_message.content}")
+                    if assistant_message.tool_calls:
+                        # Content before tool calls is considered <think>
+                        logging.info(f"<think>\n{assistant_message.content}\n</think>")
+                    else:
+                        # Content without tool calls is considered <result>
+                        content_for_result_log = assistant_message.content
+                        if content_for_result_log.startswith("Thinking Process:"):
+                            content_for_result_log = content_for_result_log.replace("Thinking Process:", "", 1).lstrip()
+                        elif content_for_result_log.startswith("Thinking Process："): # 处理中文冒号的情况
+                            content_for_result_log = content_for_result_log.replace("Thinking Process：", "", 1).lstrip()
+                        logging.info(f"<result>\n{content_for_result_log}\n</result>")
                 if assistant_message.tool_calls:
-                    message_to_append["tool_calls"] = assistant_message.tool_calls
-                    logging.info(f"Assistant (Tool Calls): {assistant_message.tool_calls}")
+                    print("=== assistant_message.tool_calls ===")
+                    message_to_append["tool_calls"] = assistant_message.tool_calls # 添加 tool_calls
 
-               
-                if assistant_message.content:
-                    logging.info(f"Assistant (Thought Process/Content): {assistant_message.content}")
+                    for tc in assistant_message.tool_calls:
+                        # tc.function.arguments is already a string containing JSON.
+                        logging.info(f"<tool_call>\n {tc.function.name} \n {tc.function.arguments} \n </tool_call>")
+                    messages.append(message_to_append) 
                 
 
                 # 处理可能的工具调用
-                if assistant_message.tool_calls:
-                    message_to_append["tool_calls"] = assistant_message.tool_calls # 添加 tool_calls
-                    messages.append(message_to_append) # 将包含 content 和 tool_calls 的消息加入历史
-
-                    # --- Modify Tool Call Execution ---
                     if assistant_message.tool_calls:
-                        tool_results = []
-                        MAX_IDS_TO_PROCESS = 20 # 确保这个常量已定义
+                        message_to_append["tool_calls"] = assistant_message.tool_calls # 添加 tool_calls
+                        messages.append(message_to_append) # 将包含 content 和 tool_calls 的消息加入历史
 
-                        logging.info(f"--- Processing {len(assistant_message.tool_calls)} tool call(s) requested by LLM ---") # 添加日志
+                        # --- Modify Tool Call Execution ---
+                        if assistant_message.tool_calls:
+                            tool_results = []
 
-                        for tool_call in assistant_message.tool_calls:
-                            tool_name = tool_call.function.name
-                            try:
-                                tool_args = json.loads(tool_call.function.arguments)
-                            except json.JSONDecodeError:
-                                logging.error(f"--- Error decoding tool arguments for {tool_name}: {tool_call.function.arguments} ---")
-                                tool_args = {} # 使用空字典作为回退
-
-                            logging.info(f"[Tool Call Start] Processing tool call '{tool_name}' with args: {tool_args}")
-
-                            tool_result_content = "" # Initialize content
-
-                            # --- Handle HN_ARXIV_WORKFLOW specifically ---
-                            if tool_name == "HN_ARXIV_WORKFLOW":
+                            for tool_call in assistant_message.tool_calls:
+                                tool_name = tool_call.function.name
                                 try:
-                                    logging.info(f"--- Attempting to execute HN_ARXIV_WORKFLOW ---") # 添加日志
-                                    # 调用导入的函数，并传递需要的参数
-                                    workflow_result = await execute_hn_arxiv_workflow(
-                                        session=self.session,
-                                        local_llm_client=self.local_llm_client,
-                                        tool_args=tool_args
-                                    )
-                                    logging.info(f"--- HN_ARXIV_WORKFLOW function returned: {type(workflow_result)} ---") # 添加日志，记录返回类型
-                                    # 确保 content 是 JSON 字符串（如果它是 dict/list），否则 stringify
-                                    if isinstance(workflow_result, dict) and "content" in workflow_result:
-                                         # 如果函数返回了类似 {"role": "tool", "content": ...} 的结构，提取 content
-                                         tool_result_content = workflow_result.get("content", "Workflow returned dict without 'content'.")
-                                         logging.info(f"--- Extracted 'content' from workflow result dict ---") # 添加日志
-                                    elif isinstance(workflow_result, (dict, list)):
-                                         tool_result_content = json.dumps(workflow_result, ensure_ascii=False)
-                                         logging.info(f"--- Serialized workflow result (dict/list) to JSON string ---") # 添加日志
-                                    else:
-                                         tool_result_content = str(workflow_result) # 否则直接转字符串
-                                         logging.info(f"--- Converted workflow result (other type) to string ---") # 添加日志
+                                    tool_args = json.loads(tool_call.function.arguments)
+                                except json.JSONDecodeError:
+                                    tool_args = {} # 使用空字典作为回退
 
+                                tool_result_content = "" # Initialize content
 
-                                    tool_results.append({
-                                        "role": "tool",
-                                        "tool_call_id": tool_call.id,
-                                        "name": tool_name,
-                                        "content": tool_result_content # 使用处理后的 content
-                                    })
-                                    logging.info(f"--- Successfully processed and added HN_ARXIV_WORKFLOW result to tool_results ---") # 添加日志
-                                except Exception as workflow_error:
-                                    logging.error(f"--- Error executing workflow {tool_name}: {workflow_error} ---", exc_info=True)
-                                    tool_results.append({
-                                        "role": "tool",
-                                        "tool_call_id": tool_call.id,
-                                        "name": tool_name,
-                                        "content": json.dumps({"error": f"Error executing workflow: {str(workflow_error)}"}) # 返回错误信息
-                                    })
-                                continue # 处理完 HN_ARXIV_WORKFLOW 后跳过通用逻辑
-                            # --- End HN_ARXIV_WORKFLOW handling ---
-
-                            # --- Handle HTML_GENERATOR specifically ---
-                            elif tool_name == "HTML_GENERATOR":
                                 try:
-                                    logging.info(f"--- Executing HTML_GENERATOR ---")
-                                    # Directly call the local function
-                                    html_result = generate_html_page(tool_args)
-                                    # Convert the result dict to a JSON string for the LLM
-                                    tool_result_content = json.dumps(html_result, ensure_ascii=False)
-                                    logging.info(f"--- HTML_GENERATOR execution finished. Result: {tool_result_content} ---")
-                                except Exception as html_error:
-                                    logging.error(f"--- Error executing HTML_GENERATOR {tool_name}: {html_error} ---", exc_info=True)
-                                    tool_result_content = json.dumps({"success": False, "message": f"Error executing HTML generator: {str(html_error)}"})
-                            # --- End HTML_GENERATOR handling ---
-
-                            # --- Generic Tool Call Logic (for other tools via MCP session) ---
-                            else:
-                                # ... (处理其他工具的代码，例如 HACKERNEWS__ITEM_GET, TAVILY__SEARCH 等) ...
-                                # ... (确保这里的日志也足够详细) ...
-                                try:
-                                    logging.info(f"--- Attempting to call generic tool '{tool_name}' via MCP session ---") # 添加日志
                                     result = await self.session.call_tool(tool_name, tool_args)
                                     tool_content_obj = result.content
-                                    # ... (提取和处理 tool_content_str 的代码) ...
                                     tool_content_str = getattr(tool_content_obj, 'text', str(tool_content_obj))
-                                    # ... (特定工具结果处理，如截断) ...
-                                    logging.info(f"--- Successfully called generic tool '{tool_name}'. Result type: {type(tool_content_obj)} ---") # 添加日志
+                        
                                     tool_results.append({
                                         "role": "tool",
                                         "tool_call_id": tool_call.id,
                                         "name": tool_name,
                                         "content": tool_content_str
                                     })
-                                    logging.info(f"--- Added result for generic tool '{tool_name}' to tool_results ---") # 添加日志
+                                    logging.info(f"<tool_response>{tool_name} \n{tool_content_str}\n</tool_response>") # <-- Add this line
                                 except Exception as tool_error:
                                     logging.error(f"--- Error calling generic tool {tool_name}: {tool_error} ---", exc_info=True)
                                     tool_results.append({
@@ -359,20 +265,15 @@ class MCPClient:
                                         "name": tool_name,
                                         "content": json.dumps({"error": f"Error executing tool: {str(tool_error)}"})
                                     })
+                                    logging.info(f"Tool Result ({tool_name}): {tool_results[-1]['content']}")
                             # --- End Generic Tool Call Logic ---
-
-                        # --- After processing all tool calls for this turn ---
-                        logging.info(f"--- Finished processing all {len(tool_results)} tool calls for this turn. Adding results to messages. ---") # 添加日志
                         messages.extend(tool_results)
-                        logging.info(f"--- Messages length after adding tool results: {len(messages)}. Preparing for next LLM call. ---") # 添加日志
+        
                         # 循环将继续，自动调用 LLM 处理工具结果
 
                 # 处理可能的文本内容 (如果没有工具调用，或者工具调用后模型仍有文本输出)
                 elif assistant_message.content:
-                    # 这部分现在只处理没有 tool_calls 但有 content 的情况
-                    # logging.info(f"Assistant: {assistant_message.content}") # <-- 这行现在由上面新增的代码处理了，这里不再需要重复打印
                     messages.append(message_to_append) # 添加只有 content 的消息
-                    # 此时循环将在下一次迭代时等待用户输入
 
                 else:
                      # 如果既没有 tool_calls 也没有 content
@@ -394,15 +295,12 @@ class MCPClient:
 async def main():
     client = MCPClient()
     try:
-        logging.info("Starting main execution...") # <-- 添加日志
         await client.connect_to_server()
         await client.chat_loop()
     except Exception as e: # <-- 添加顶层异常捕获
         logging.critical(f"Unhandled exception in main: {e}", exc_info=True) # <-- 记录严重错误
     finally:
-        logging.info("Executing cleanup...") # <-- 添加日志
         await client.cleanup()
-        logging.info("Main execution finished.") # <-- 添加日志
 
 if __name__ == "__main__":
     asyncio.run(main())

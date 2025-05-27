@@ -4,16 +4,8 @@ from typing import Dict, Any, Literal # 使用 typing 来定义类型提示
 from mcp.server.fastmcp import FastMCP
 from tools.bocha_search_tools import local_bocha_search, format_search_results
 
-# 1. 初始化 FastMCP 服务器
-# 给你的服务器起个名字，这个名字在 MCP 网络中应该是唯一的（如果需要联网）
-# 对于本地 stdio 通信，名字影响不大，但最好还是设置一个描述性的名字
 mcp = FastMCP("MyLocalToolsServer")
 
-# 2. 定义你的工具函数
-#    - 使用 async def 定义异步函数。
-#    - 使用类型提示 (Type Hinting) 来明确参数和返回值的类型。
-#    - 编写清晰的文档字符串 (docstring)，描述函数的功能、参数和返回值。
-#      FastMCP 会自动提取这些信息生成工具的 schema。
 @mcp.tool()
 async def web_search(query: str, result_count: int = 5, pretty_format: bool = False) -> str:
     """
@@ -47,15 +39,7 @@ async def web_search(query: str, result_count: int = 5, pretty_format: bool = Fa
 
     return formatted_output
 
-# 你可以根据需要定义更多的工具函数...
-# @mcp.tool()
-# async def another_tool(...):
-#     """Docstring for another tool"""
-#     ...
-#     return ...
 
-
-# 3. 启动 MCP 服务器
 if __name__ == "__main__":
     print("[Tool Server] Starting local MCP server via stdio...")
     # 使用 stdio transport 运行服务器，这样客户端可以通过标准输入/输出与之通信
