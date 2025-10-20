@@ -1,9 +1,9 @@
-# 🧠 TPS-Bench: Evaluating AI Agents’ Tool Planning & Scheduling Abilities in Compounding Tasks
+# ** 🧠 TPS-Bench: Evaluating AI Agents’ Tool Planning & Scheduling Abilities in Compounding Tasks **
 
 [![Paper](https://img.shields.io/badge/Paper-ArXiv-red)](https://arxiv.org/abs/xxxx.xxxxx)
 ---
 
-## Table of Contents
+## ** Table of Contents **
 - [Overview](#overview)
 - [Key Contributions](#key-contributions)
 - [Repository Structure](#repository-structure)
@@ -20,7 +20,7 @@
 
 ---
 
-## Overview
+## ** Overview **
 
 **TPS-Bench** (Tool Planning & Scheduling Benchmark) aims to evaluate **LLM-based agents** on their ability to perform **tool selection**, **task decomposition**, and **execution scheduling** in **compounding tasks**.
 
@@ -31,7 +31,7 @@ Unlike prior benchmarks that focus on single-step or single-tool execution, TPS-
 
 ---
 
-## Key Contributions
+## ** Key Contributions **
 
 - 📘 The benchmark explicitly designed to measure **tool planning** and **execution scheduling** abilities of AI agents.  
 - 🧩 Includes a large set of **compounding tasks** requiring sequential and interdependent tool usage.  
@@ -41,7 +41,8 @@ Unlike prior benchmarks that focus on single-step or single-tool execution, TPS-
 
 ---
 
-## Repository Structure
+## ** Repository Structure **
+
 
 
 
