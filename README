@@ -100,9 +100,22 @@ Work/Business Affairs                           5.5%
 
 2. Number of tools in each MCP Server used in TPS-Bench
 
-- Category                                tool numbers
-
-
+- Category                           tool numbers
+antv mcp chart                          25
+mcp excel                               21
+mcp word                                18
+amap maps mcp                           12
+filesystem mcp                          11
+mcp ppt                                 9
+tripmatch mcp                           8
+12306 mcp                               8
+mcp sqlite                              6
+mcp zotero                              5
+howtocook mcp                           5
+tavily mcp                              4
+mcp fetch                               4
+mcp image extractor                     3
+mcp server time                         2
 
 3. Task Queries Composition:
 - Each task combines multiple subtasks with explicit dependency graphs.
@@ -167,6 +180,7 @@ All experiments use publicly available benchmarks under their respective license
 ---
 
 ## ** Contact **
+
 
 
 
