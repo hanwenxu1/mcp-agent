@@ -114,7 +114,7 @@ If you use TPS-Bench, please cite:
 
 ---
 
-## Acknowlegdements
+## Acknowledgements
 
 This work builds upon research in LLM-based agents, tool-use benchmarks, and the Model Context Protocol (MCP).
 We thank the contributors of OpenAI, Qwen, DeepSeek, and GLM communities for their open models and APIs.
@@ -123,6 +123,7 @@ All experiments use publicly available benchmarks under their respective license
 ---
 
 ## Contact
+
 
 
 
