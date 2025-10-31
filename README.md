@@ -8,12 +8,7 @@
 - [Key Contributions](#key-contributions)
 - [Repository Structure](#repository-structure)
 - [Quick Start](#quick-start)
-  - [Environment Setup](#environment-setup)
-  - [Running an Example Evaluation](#running-an-example-evaluation)
-  - [Viewing Results](#viewing-results)
 - [Benchmark Composition](#benchmark-composition)
-- [Evaluation Metrics](#evaluation-metrics)
-- [Supported Models](#supported-models)
 - [Citation](#citation)
 - [Acknowledgements](#acknowledgements)
 - [Contact](#contact)
@@ -128,6 +123,7 @@ All experiments use publicly available benchmarks under their respective license
 ---
 
 ## Contact
+
 
 
 
