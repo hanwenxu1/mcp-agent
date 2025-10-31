@@ -103,6 +103,7 @@ bash run.sh
 ## Citation 
 
 If you use TPS-Bench, please cite:
+```
 @inproceedings{tpsbench2026,
   title     = {TPS-Bench: Evaluating AI Agents’ Tool Planning & Scheduling Abilities in Compounding Tasks},
   author    = {},
@@ -110,6 +111,7 @@ If you use TPS-Bench, please cite:
   year      = {2026},
   url       = {https://arxiv.org/xxxx.xxxxx}
 }
+```
 
 ---
 
@@ -118,6 +120,7 @@ If you use TPS-Bench, please cite:
 This work builds upon research in LLM-based agents, tool-use benchmarks, and the Model Context Protocol (MCP).
 We thank the contributors of OpenAI, Qwen, DeepSeek, and GLM communities for their open models and APIs.
 All experiments use publicly available benchmarks under their respective licenses.
+
 
 
 
