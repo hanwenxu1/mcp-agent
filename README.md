@@ -98,71 +98,11 @@ bash run.sh
 
 1. Distribution of all subtask categories in TPS-Bench
 
-- Category	                                 Tools Dsitribution
-Information Organization & Creation             36.0%         
-Scientfic Research                              25.9%
-Daily Life                                      16.8%
-Social Research                                 9.1%
-Travel Planning                                 6.7%
-Work/Business Affairs                           5.5%       
+![Alt text](asset/subtask_category.png)
 
 2. Number of tools in each MCP Server used in TPS-Bench
 
-- Category                           tool numbers
-antv mcp chart                          25
-mcp excel                               21
-mcp word                                18
-amap maps mcp                           12
-filesystem mcp                          11
-mcp ppt                                 9
-tripmatch mcp                           8
-12306 mcp                               8
-mcp sqlite                              6
-mcp zotero                              5
-howtocook mcp                           5
-tavily mcp                              4
-mcp fetch                               4
-mcp image extractor                     3
-mcp server time                         2
-
-3. Task Queries Composition:
-- Each task combines multiple subtasks with explicit dependency graphs.
-Two levels:
-Easy: ≤ 5 subtasks, weakly linked;
-Hard: up to 50 subtasks with data dependencies and parallelizable flows.
-
----
-
-## Evaluation Metrics
-
-1. Task Completion Rate
-- Assessed via LLM-as-a-Judge (Gemini 2.5 Flash).
-- Tasks are decomposed → each subtask is scored → final completion rate = (# completed subtasks)/(total).
-
-2. Tool Selection Score
-- Measures whether chosen tools match task requirements given tool descriptions.
-
-3. Efficiency Metrics
-- Tokens: total input + output usage
-- Time: end-to-end latency (vLLM for open models, API for closed)
-- Turns: number of tool call iterations
-
-4. Cost Metrics
-- Average monetary cost (10⁻³ USD)
-- Cost-of-Pass = (cost per task)/(completion rate)
-
---- 
-
-## Supported Models
-
-Model	                             Type	                    Notes
-GPT-4o (OpenAI, 2024)	            Closed	        Parallel-oriented scheduling
-Kimi-K2 (Bai et al., 2025)	      Closed	        High completion on Easy tasks
-DeepSeek-R1 (DeepSeek-AI, 2025)  	Closed	        Strong reasoning but slow
-GLM-4.5 (Zeng et al., 2025)	      Closed        	Best completion rate (64.7 %)
-QwQ-32B (Qwen, 2025)	            Open          	Low completion due to dependency errors
-Qwen3-32B (Yang et al., 2025)	    Open          	Balanced efficiency & accuracy
-Qwen3-1.7B (Yang et al., 2025)	  Open + RL	      GRPO-tuned (+6 % completion, −14 % time)
+![Alt text](asset/mcp_tools_distribution.png)
 
 ---
 
@@ -188,6 +128,7 @@ All experiments use publicly available benchmarks under their respective license
 ---
 
 ## Contact
+
 
 
 
