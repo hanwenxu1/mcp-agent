@@ -11,7 +11,6 @@
 - [Benchmark Composition](#benchmark-composition)
 - [Citation](#citation)
 - [Acknowledgements](#acknowledgements)
-- [Contact](#contact)
 
 ---
 
@@ -120,9 +119,7 @@ This work builds upon research in LLM-based agents, tool-use benchmarks, and the
 We thank the contributors of OpenAI, Qwen, DeepSeek, and GLM communities for their open models and APIs.
 All experiments use publicly available benchmarks under their respective licenses.
 
----
 
-## Contact
 
 
 
