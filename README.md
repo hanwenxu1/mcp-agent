@@ -91,13 +91,15 @@ bash run.sh
 ## Benchmark Composition
 
 <div align="center">
-  <img src="asset/subtask_category.png" alt="Subtask Categories" width="45%">
-  <img src="asset/mcp_tools_distribution.png" alt="MCP Tools" width="45%">
+  <div style="display: inline-block; width: 45%; vertical-align: top;">
+    <strong>1. Distribution of all subtask categories in TPS-Bench</strong><br>
+    <img src="asset/subtask_category.png" alt="Subtask Category Distribution" width="100%">
+  </div>
+  <div style="display: inline-block; width: 45%; vertical-align: top;">
+    <strong>2. Number of tools in each MCP Server used in TPS-Bench</strong><br>
+    <img src="asset/mcp_tools_distribution.png" alt="MCP Tools Distribution" width="100%">
+  </div>
 </div>
-<p align="center">
-  <strong>Left:</strong> Subtask categories distribution &nbsp;|&nbsp; 
-  <strong>Right:</strong> MCP server tools distribution
-</p>
 
 ## Citation 
 
@@ -119,6 +121,7 @@ If you use TPS-Bench, please cite:
 This work builds upon research in LLM-based agents, tool-use benchmarks, and the Model Context Protocol (MCP).
 We thank the contributors of OpenAI, Qwen, DeepSeek, and GLM communities for their open models and APIs.
 All experiments use publicly available benchmarks under their respective licenses.
+
 
 
 
