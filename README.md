@@ -76,9 +76,10 @@ pip install -r requirements.txt
 ~~~
 
 2. Model Set
-Configure the required LLM API in <a href="javascript:void(0)" onclick="toggleCode('model-code')">model_manager.py</a>, or use `local_model.sh` to mount the corresponding local model.
+Configure the required LLM API in [`model_manager.py`](./model_manager.py), or use `local_model.sh` to mount the corresponding local model.    
 
-<div id="model-code" style="display:none;">
+<details>
+<summary>point here to view model_manager.py example</summary>
     
 ```python
 # model_manager.py
@@ -122,7 +123,7 @@ def get_model_client(model_name: str) -> OpenAI:
     elif lower.startswith("doubao"):
         return OpenAI(api_key=os.getenv("DOUBAO_API_KEY", "your-api-key"), base_url=DOUBAO_BASE_URL)
 ```
-</div>
+</details>
 
 3. Tools Set
 Configure the required MCP tools in `tool_manager.py`
@@ -132,18 +133,6 @@ Configure the required MCP tools in `tool_manager.py`
 ~~~
 bash run.sh
 ~~~
-
-<script>
-function toggleCode(elementId) {
-    var element = document.getElementById(elementId);
-    if (element.style.display === "none") {
-        element.style.display = "block";
-    } else {
-        element.style.display = "none";
-    }
-}
-</script>
-
 ---
 
 ## Benchmark Composition
@@ -178,6 +167,7 @@ If you use TPS-Bench, please cite:
 This work builds upon research in LLM-based agents, tool-use benchmarks, and the Model Context Protocol (MCP).
 We thank the contributors of OpenAI, Qwen, DeepSeek, and GLM communities for their open models and APIs.
 All experiments use publicly available benchmarks under their respective licenses.
+
 
 
 
