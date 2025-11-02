@@ -76,12 +76,54 @@ pip install -r requirements.txt
 ~~~
 
 2. Model Set
-Configure the required LLM API in `model_manager.py`, or use `local_model.sh` to mount the corresponding local model.
+Configure the required LLM API in <a href="javascript:void(0)" onclick="toggleCode('model-code')">model_manager.py</a>, or use `local_model.sh` to mount the corresponding local model.
 
-3. Tools Set
+<div id="model-code" style="display:none;">
+
+import os  
+from dotenv import load_dotenv
+from openai import OpenAI
+import logging
+
+# Load environment variables from .env file
+load_dotenv()
+
+# Define base URLs for different model providers with fallback defaults
+OPENAI_BASE_URL = os.getenv("OPENAI_BASE_URL", "https://api.chatanywhere.com.cn/v1")
+GLM4_BASE_URL = os.getenv("GLM4_BASE_URL", "https://open.bigmodel.cn/api/paas/v4")
+DEEPSEEK_BASE_URL = os.getenv("DEEPSEEK_BASE_URL", "https://ark.cn-beijing.volces.com/api/v3")
+KIMI_BASE_URL = os.getenv("KIMI_BASE_URL", "https://ark.cn-beijing.volces.com/api/v3")
+DOUBAO_BASE_URL = os.getenv("DOUBAO_BASE_URL", "https://ark.cn-beijing.volces.com/api/v3")
+
+def get_model_client(model_name: str) -> OpenAI:
+    """
+    Factory function to create OpenAI-compatible client for different model providers.
+    This function demonstrates how to adapt the code based on available API models.
+    You can extend this pattern to support additional model providers as needed.
+
+    Args:
+        model_name (str): Name of the model to use (e.g., 'gpt-4o', 'glm-4', 'deepseek')
+        
+    Returns:
+        OpenAI: Configured client instance for the specified model
+    """
+    lower = model_name.lower()
+    # Route to appropriate API based on model name pattern
+    if lower.startswith("gpt-4o"):
+        return OpenAI(api_key=os.getenv("OPENAI_API_KEY", "your-api-key"), base_url=OPENAI_BASE_URL)
+    elif lower.startswith("glm-4"):
+        return OpenAI(api_key=os.getenv("ZHIPU_API_KEY", "your-api-key"), base_url=GLM4_BASE_URL)
+    elif lower.startswith("deepseek"):
+        return OpenAI(api_key=os.getenv("DEEPSEEK_API_KEY", "your-api-key"), base_url=DEEPSEEK_BASE_URL) 
+    elif lower.startswith("kimi"):
+        return OpenAI(api_key=os.getenv("KIMI_API_KEY", "your-api-key"), base_url=KIMI_BASE_URL) 
+    elif lower.startswith("doubao"):
+        return OpenAI(api_key=os.getenv("DOUBAO_API_KEY", "your-api-key"), base_url=DOUBAO_BASE_URL)
+
+4. Tools Set
 Configure the required MCP tools in `tool_manager.py`
 
-4. Running
+5. Running
 
 ~~~
 bash run.sh
@@ -120,6 +162,7 @@ If you use TPS-Bench, please cite:
 This work builds upon research in LLM-based agents, tool-use benchmarks, and the Model Context Protocol (MCP).
 We thank the contributors of OpenAI, Qwen, DeepSeek, and GLM communities for their open models and APIs.
 All experiments use publicly available benchmarks under their respective licenses.
+
 
 
 
