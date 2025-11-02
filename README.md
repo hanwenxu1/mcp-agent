@@ -132,6 +132,18 @@ Configure the required MCP tools in `tool_manager.py`
 ~~~
 bash run.sh
 ~~~
+
+<script>
+function toggleCode(elementId) {
+    var element = document.getElementById(elementId);
+    if (element.style.display === "none") {
+        element.style.display = "block";
+    } else {
+        element.style.display = "none";
+    }
+}
+</script>
+
 ---
 
 ## Benchmark Composition
@@ -166,6 +178,7 @@ If you use TPS-Bench, please cite:
 This work builds upon research in LLM-based agents, tool-use benchmarks, and the Model Context Protocol (MCP).
 We thank the contributors of OpenAI, Qwen, DeepSeek, and GLM communities for their open models and APIs.
 All experiments use publicly available benchmarks under their respective licenses.
+
 
 
 
