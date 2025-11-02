@@ -75,6 +75,7 @@ conda activate tpsbench
 pip install -r requirements.txt
 ~~~
 
+<br>
 
 2. Model Set
 Configure the required LLM API in [`model_manager.py`](./model_manager.py), or use `local_model.sh` to mount the corresponding local model.    
@@ -127,10 +128,12 @@ def get_model_client(model_name: str) -> OpenAI:
 ```
 </details>
 
+<br>
 
 3. Tools Set
 Configure the required MCP tools in `tool_manager.py`
 
+<br>
  
 4. Running
 
@@ -171,6 +174,7 @@ If you use TPS-Bench, please cite:
 This work builds upon research in LLM-based agents, tool-use benchmarks, and the Model Context Protocol (MCP).
 We thank the contributors of OpenAI, Qwen, DeepSeek, and GLM communities for their open models and APIs.
 All experiments use publicly available benchmarks under their respective licenses.
+
 
 
 
