@@ -79,7 +79,6 @@ pip install -r requirements.txt
 Configure the required LLM API in <a href="javascript:void(0)" onclick="toggleCode('model-code')">model_manager.py</a>, or use `local_model.sh` to mount the corresponding local model.
 
 <div id="model-code" style="display:none;">
-
 ```python
 # model_manager.py
 import os  
@@ -93,7 +92,7 @@ load_dotenv()
 # Define base URLs for different model providers with fallback defaults
 OPENAI_BASE_URL = os.getenv("OPENAI_BASE_URL", "https://api.chatanywhere.com.cn/v1")
 GLM4_BASE_URL = os.getenv("GLM4_BASE_URL", "https://open.bigmodel.cn/api/paas/v4")
-DEEPSEEK_BASE_URL = os.getenv("DEEPSEEK_BASE_URL", "https://ark.cn-beijing.volces.com/api/v3")
+DEEPSEEK_BASE_URL = os.getenv("DEEPSEEK_BASE_URL", "https://ai-gateway.vei.volces.com/v1")
 KIMI_BASE_URL = os.getenv("KIMI_BASE_URL", "https://ark.cn-beijing.volces.com/api/v3")
 DOUBAO_BASE_URL = os.getenv("DOUBAO_BASE_URL", "https://ark.cn-beijing.volces.com/api/v3")
 
@@ -121,11 +120,11 @@ def get_model_client(model_name: str) -> OpenAI:
         return OpenAI(api_key=os.getenv("KIMI_API_KEY", "your-api-key"), base_url=KIMI_BASE_URL) 
     elif lower.startswith("doubao"):
         return OpenAI(api_key=os.getenv("DOUBAO_API_KEY", "your-api-key"), base_url=DOUBAO_BASE_URL)
-
-4. Tools Set
+```
+3. Tools Set
 Configure the required MCP tools in `tool_manager.py`
 
-5. Running
+4. Running
 
 ~~~
 bash run.sh
@@ -164,6 +163,7 @@ If you use TPS-Bench, please cite:
 This work builds upon research in LLM-based agents, tool-use benchmarks, and the Model Context Protocol (MCP).
 We thank the contributors of OpenAI, Qwen, DeepSeek, and GLM communities for their open models and APIs.
 All experiments use publicly available benchmarks under their respective licenses.
+
 
 
 
