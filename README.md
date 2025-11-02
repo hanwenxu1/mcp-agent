@@ -78,7 +78,7 @@ pip install -r requirements.txt
 2. Model Set
 Configure the required LLM API in [`model_manager.py`](./model_manager.py), or use `local_model.sh` to mount the corresponding local model.    
 
-Configuration Example:
+    Configuration Example:
 <details>
 <summary>📋 model_manager.py - Click to expand configuration code</summary>
     
@@ -168,6 +168,7 @@ If you use TPS-Bench, please cite:
 This work builds upon research in LLM-based agents, tool-use benchmarks, and the Model Context Protocol (MCP).
 We thank the contributors of OpenAI, Qwen, DeepSeek, and GLM communities for their open models and APIs.
 All experiments use publicly available benchmarks under their respective licenses.
+
 
 
 
