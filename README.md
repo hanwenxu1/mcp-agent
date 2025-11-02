@@ -80,6 +80,8 @@ Configure the required LLM API in <a href="javascript:void(0)" onclick="toggleCo
 
 <div id="model-code" style="display:none;">
 
+```python
+# model_manager.py
 import os  
 from dotenv import load_dotenv
 from openai import OpenAI
@@ -162,6 +164,7 @@ If you use TPS-Bench, please cite:
 This work builds upon research in LLM-based agents, tool-use benchmarks, and the Model Context Protocol (MCP).
 We thank the contributors of OpenAI, Qwen, DeepSeek, and GLM communities for their open models and APIs.
 All experiments use publicly available benchmarks under their respective licenses.
+
 
 
 
