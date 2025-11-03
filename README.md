@@ -127,17 +127,32 @@ def get_model_client(model_name: str) -> OpenAI:
         return OpenAI(api_key=os.getenv("DOUBAO_API_KEY", "your-api-key"), base_url=DOUBAO_BASE_URL)
 ```
 </details>
+Configuration Example:
+<details>
+<summary>📋 model_manager.py - Click to expand configuration code</summary>
+    
+```python
+#local_model.sh
+CUDA_VISIBLE_DEVICES=2,3 python3 -m vllm.entrypoints.openai.api_server \
+  --model  \
+  --port  \
+  --enable-auto-tool-choice \
+  --tool-call-parser hermes \
+  --tensor-parallel-size 2 \
+```
+</details>
 
 <br>
 
 3. Tools Set
-Configure the required MCP tools in `tool_manager.py`
+Configure the required MCP tools in [`tool_manager.py`](./tool_manager.py)
 
    Configuration Example:
 <details>
-<summary>📋 model_manager.py - Click to expand configuration code</summary>
+<summary>📋 tool_manager.py - Click to expand configuration code</summary>
 
 ```python
+#tool_manager.py
 import os
 import sys
 import json
@@ -359,6 +374,7 @@ If you use TPS-Bench, please cite:
 This work builds upon research in LLM-based agents, tool-use benchmarks, and the Model Context Protocol (MCP).
 We thank the contributors of OpenAI, Qwen, DeepSeek, and GLM communities for their open models and APIs.
 All experiments use publicly available benchmarks under their respective licenses.
+
 
 
 
