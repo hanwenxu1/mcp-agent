@@ -128,7 +128,7 @@ def get_model_client(model_name: str) -> OpenAI:
 </details>
 
 <details>
-<summary>📋 model_manager.py - Click to expand configuration code</summary>
+<summary>📋 local_model.py - Click to expand configuration code</summary>
     
 ```python
 #local_model.sh
@@ -373,6 +373,7 @@ If you use TPS-Bench, please cite:
 This work builds upon research in LLM-based agents, tool-use benchmarks, and the Model Context Protocol (MCP).
 We thank the contributors of OpenAI, Qwen, DeepSeek, and GLM communities for their open models and APIs.
 All experiments use publicly available benchmarks under their respective licenses.
+
 
 
 
